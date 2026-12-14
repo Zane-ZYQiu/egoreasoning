@@ -1,0 +1,402 @@
+[
+ {
+  "id": "balance",
+  "title": "Find the heavier ball",
+  "group": "Evidence-Based Inference",
+  "summary": "Find the single heavier ball using a limited number of balance-scale measurements. Choose comparisons that eliminate as many candidates as possible before committing to an answer.",
+  "steps": 82,
+  "seconds": 65.4
+ },
+ {
+  "id": "ball_path",
+  "title": "Guide the rolling ball",
+  "group": "Physical Reasoning",
+  "summary": "Place and rotate deflector boards so a rolling ball reaches its target. Predict the complete route around fixed obstacles before using the single allowed launch.",
+  "steps": 23,
+  "seconds": 25.3
+ },
+ {
+  "id": "blackout_breaker",
+  "title": "Find the breaker in a blackout",
+  "group": "Evidence-Based Inference",
+  "summary": "Restore power by finding the main breaker in a dark corridor. Match limited flashlight observations to an evacuation plan to determine your location and facing direction.",
+  "steps": 107,
+  "seconds": 204.4
+ },
+ {
+  "id": "buried_toy",
+  "title": "Remember the buried toy",
+  "group": "Visual Recognition",
+  "summary": "Watch a child bury a yellow toy through a window, then recover it after entering the yard by another route. Remember the location across the viewpoint change and limited searches.",
+  "steps": 20,
+  "seconds": 31.2
+ },
+ {
+  "id": "collect_pieces",
+  "title": "Collect and return",
+  "group": "Visual Recognition",
+  "summary": "Collect colored cubes from different rooms and arrange them to match a poster. Remember both the required order and where each cube was found while managing limited carrying capacity.",
+  "steps": 46,
+  "seconds": 43.1
+ },
+ {
+  "id": "copy_model",
+  "title": "Rebuild the model",
+  "group": "Spatial Reasoning",
+  "summary": "Rebuild a block model seen in another room. Combine views around the original to recover its three-dimensional structure, then reproduce the shape without accidentally making a mirror image.",
+  "steps": 69,
+  "seconds": 51.9
+ },
+ {
+  "id": "covered_cabinet_parts",
+  "title": "Infer the covered cabinet parts",
+  "group": "Visual Recognition",
+  "summary": "Collect the exact shelf modules needed to rebuild a partly covered cabinet. Combine front, side, and rear mirror views to identify its component shapes, then select matching parts from supply bins.",
+  "steps": 63,
+  "seconds": 50.6
+ },
+ {
+  "id": "cut_rope",
+  "title": "Cut the Rope",
+  "group": "Physical Reasoning",
+  "summary": "Inspect the candy, ropes, devices, and destination from one spot. Plan when to cut ropes, pop bubbles, and use bellows. The certified L3 solution uses an automatic hook, pops a bubble, and cuts the reattached rope while collecting three stars. Generation checks a valid sequence and branches that fail.",
+  "steps": 27,
+  "seconds": 40.6
+ },
+ {
+  "id": "fire_ice",
+  "title": "Fire and Ice",
+  "group": "Sequential Planning",
+  "summary": "Guide two characters through a shared hall and up half-meter steps to different galleries. Routes go around both sides of the poison pool. Low walls and railings keep characters, controls, and gates visible. The overview keeps the routes clear, and easy includes a map in the instructions.",
+  "steps": 58,
+  "seconds": 63.4
+ },
+ {
+  "id": "gold_miner",
+  "title": "Gold Miner",
+  "group": "Physical Reasoning",
+  "summary": "A Western mine displays 12, 16, or 20 minerals and obstacles across three terraces. Turn toward the track before moving along the pit edge. Avoid blocking rocks and choose targets based on time remaining, the value goal, and retrieval cost. The operation-only variant has one item.",
+  "steps": 47,
+  "seconds": 46.5
+ },
+ {
+  "id": "jigsaw",
+  "title": "Jigsaw Puzzle",
+  "group": "Visual Recognition",
+  "summary": "Match the original artwork and complementary tabs and sockets on 3×2, 4×3, and 5×4 boards (columns × rows). Each cell is 0.5 m wide so the whole board and loose pieces can be seen from its edge. Secondary image details have lower contrast at L3.",
+  "steps": 148,
+  "seconds": 110.9
+ },
+ {
+  "id": "klotski",
+  "title": "Klotski",
+  "group": "Sequential Planning",
+  "summary": "Slide the unmarked wooden blocks on a 4×5 board to move the large red block to the bottom-center exit. Reverse breadth-first search verifies the minimum move count, treating same-size blocks as interchangeable.",
+  "steps": 149,
+  "seconds": 217.2
+ },
+ {
+  "id": "light_switches",
+  "title": "Identify the switches",
+  "group": "Evidence-Based Inference",
+  "summary": "Discover which hallway switches control lamps in other rooms, then leave only the requested lights on. Combine observations from separate rooms to infer the wiring.",
+  "steps": 51,
+  "seconds": 56.7
+ },
+ {
+  "id": "lights_out",
+  "title": "Lights Out",
+  "group": "Evidence-Based Inference",
+  "summary": "Turn off all lights on a 3×3, 4×4, or 5×5 board. From the observed light states, the solver finds a minimum set of presses using GF(2) and plans a short route between them.",
+  "steps": 15,
+  "seconds": 17.3
+ },
+ {
+  "id": "link_match",
+  "title": "Link Match",
+  "group": "Sequential Planning",
+  "summary": "Connect blocks marked with matching colors and shapes. Follow open floor squares or the outside edge, with at least one walkable open square and at most two right-angle turns. The solver clears pairs as it finds safe connections. At L3, four matching triangles create an ordering trap that requires preserving a route for the remaining pair.",
+  "steps": 146,
+  "seconds": 184.9
+ },
+ {
+  "id": "measure_water",
+  "title": "Measure the water",
+  "group": "Evidence-Based Inference",
+  "summary": "Add exact quantities of water to sprayers using ungraduated jugs. Plan fills and transfers while tracking hidden contents, limited water supplies, and the risk of irreversible overfilling.",
+  "steps": 52,
+  "seconds": 33.5
+ },
+ {
+  "id": "memory_pairs",
+  "title": "Memory Pairs",
+  "group": "Visual Recognition",
+  "summary": "Match cards by their colors and shapes. Main boards are 4×4, 5×6, and 6×6. Easy boards have 8, 12, and 18 cards. The solver remembers revealed cards and completes known pairs first.",
+  "steps": 132,
+  "seconds": 142.9
+ },
+ {
+  "id": "minesweeper",
+  "title": "Minesweeper",
+  "group": "Evidence-Based Inference",
+  "summary": "Reveal every safe square on a 6×6, 9×9, or 12×12 board. The generator chooses an opening and checks that single and combined number clues support a solution without guessing. The solver walks only on the entrance and revealed squares, opening frontier squares as soon as it proves they are safe.",
+  "steps": 100,
+  "seconds": 106.5
+ },
+ {
+  "id": "mobile_balance",
+  "title": "Balance the hanging mobile",
+  "group": "Physical Reasoning",
+  "summary": "Restore a hanging mobile by placing loose ornaments on its empty strings. Infer relative weights from intact balanced rods, then satisfy torque constraints across the connected structure.",
+  "steps": 43,
+  "seconds": 43.0
+ },
+ {
+  "id": "pallet_stack",
+  "title": "Discover the pallet pattern",
+  "group": "Evidence-Based Inference",
+  "summary": "Complete a pallet using the warehouse’s carton-layer pattern. Inspect an example from different sides, infer how one layer transforms into the next, and apply that pattern to the target base.",
+  "steps": 104,
+  "seconds": 101.5
+ },
+ {
+  "id": "parcel_sort",
+  "title": "Infer the parcel sorting rule",
+  "group": "Visual Recognition",
+  "summary": "Sort parcels into one-way chutes using the delivered parcels as examples. Infer the shape categories from multiple views before committing each new parcel to a chute.",
+  "steps": 56,
+  "seconds": 66.8
+ },
+ {
+  "id": "peg_solitaire",
+  "title": "Peg Solitaire",
+  "group": "Sequential Planning",
+  "summary": "Jump a ball over a neighbor into an empty hole two positions away on the 33-hole board. The jumped ball rolls off the board. The solver searches legal jumps from the visible layout and prunes dead ends.",
+  "steps": 62,
+  "seconds": 71.9
+ },
+ {
+  "id": "rotate_fit",
+  "title": "Rotate to fit",
+  "group": "Spatial Reasoning",
+  "summary": "Choose the piece that matches a shaped hole and rotate it into place. Distinguish rotations from mirror images, and account for how carrying and turning change its orientation.",
+  "steps": 46,
+  "seconds": 67.5
+ },
+ {
+  "id": "same_spot",
+  "title": "Find the same location",
+  "group": "Spatial Reasoning",
+  "summary": "Find a first-aid kit in the correct corner cabinet of a new office. Infer the shared placement rule from example rooms, distinguishing door-relative, landmark-relative, and compass-based locations.",
+  "steps": 32,
+  "seconds": 43.7
+ },
+ {
+  "id": "shadow_board",
+  "title": "Return tools to their outlines",
+  "group": "Visual Recognition",
+  "summary": "Find tools matching the empty outlines on a garage board and return each to its place. Remember shape and size details while searching other rooms among similar-looking tools.",
+  "steps": 75,
+  "seconds": 83.1
+ },
+ {
+  "id": "sliding_15",
+  "title": "Sliding Tile Puzzle",
+  "group": "Sequential Planning",
+  "summary": "Put the tiles in numerical order on a 3×3, 3×3, or 4×4 board. IDA* verifies the shortest solution from the shuffled layout. Easy shows the correct number at each target square and marks the bottom-right square GAP.",
+  "steps": 106,
+  "seconds": 143.5
+ },
+ {
+  "id": "slingshot_siege",
+  "title": "Slingshot Siege",
+  "group": "Physical Reasoning",
+  "summary": "Collapse a two- to four-story toy fortress of wood, stone, glass, and platforms. L2 requires breaking at least one support, and L3 has two independent support chains. The three main levels show 100%, 60%, and 40% of the sampled trajectory points. Aim at the sling pouch and interact to load it, then use slot_1, slot_2, or slot_3 to choose stone, iron, or an explosive shot. Ammo is spent on launch and shown on the arena counters.",
+  "steps": 58,
+  "seconds": 109.3
+ },
+ {
+  "id": "snake",
+  "title": "Snake",
+  "group": "Sequential Planning",
+  "summary": "Navigate a retro garden on a 1 m grid. The snake advances one cell at a time and a collision ends the run. The solver tracks the body from its path and checks that it can safely leave an apple cell if more targets remain.",
+  "steps": 45,
+  "seconds": 72.0
+ },
+ {
+  "id": "sokoban",
+  "title": "Push the crates",
+  "group": "Sequential Planning",
+  "summary": "Push every crate onto a green floor pad. Plan your route and push order carefully: crates cannot be pulled, and a misplaced crate can block the remaining solution.",
+  "steps": 37,
+  "seconds": 47.1
+ },
+ {
+  "id": "spot_difference",
+  "title": "Spot the Difference",
+  "group": "Visual Recognition",
+  "summary": "Compare exhibits and layouts in two galleries, with 10, 20, or 30 items per room. Mark a difference on either side. For a missing item, mark its corresponding spot on the table, shelf, or floor, within about 0.5 m. The scoreboard shows remaining differences and allowed mistakes.",
+  "steps": 84,
+  "seconds": 129.7
+ },
+ {
+  "id": "stack_boxes",
+  "title": "Infer safe stacking rules",
+  "group": "Evidence-Based Inference",
+  "summary": "Stack moving boxes on two pallets without crushing any. Infer load-bearing limits from intact and damaged example stacks, then choose a safe arrangement based on cumulative weight.",
+  "steps": 97,
+  "seconds": 155.8
+ },
+ {
+  "id": "table_setting",
+  "title": "Infer the table-setting rule",
+  "group": "Visual Recognition",
+  "summary": "Set a bare table using furnished tables as examples. Infer which shared items have fixed counts and which depend on the number of seats, then collect the required quantities.",
+  "steps": 169,
+  "seconds": 187.4
+ },
+ {
+  "id": "tangram",
+  "title": "Tangram",
+  "group": "Spatial Reasoning",
+  "summary": "Pick up, rotate, and flip seven standard pieces to fill the floor silhouette. A placement preview shows where each piece will snap. The assembled square is 2 m wide, with both the target and the pieces visible from one side.",
+  "steps": 119,
+  "seconds": 76.0
+ },
+ {
+  "id": "tip_carton",
+  "title": "Roll the carton",
+  "group": "Spatial Reasoning",
+  "summary": "Tip a heavy wardrobe carton into its marked destination, upright with its photo facing the room. Track its changing footprint and orientation without ever standing it upside down.",
+  "steps": 75,
+  "seconds": 88.5
+ },
+ {
+  "id": "tracker_boxes",
+  "title": "Locate the tracked keys",
+  "group": "Evidence-Based Inference",
+  "summary": "Find packed keys using a tracker that reports distance but no direction. Choose informative measurement locations, narrow down the possible boxes, and return the keys to the entrance tray.",
+  "steps": 43,
+  "seconds": 44.3
+ },
+ {
+  "id": "wall_wiring",
+  "title": "Drill clear of hidden wiring",
+  "group": "Evidence-Based Inference",
+  "summary": "Hang a mirror without drilling into hidden cables. Inspect sockets on both faces of the wall, align their positions, and choose a pair of holes clear of every vertical cable route.",
+  "steps": 44,
+  "seconds": 45.2
+ },
+ {
+  "id": "wrapped_sectional",
+  "title": "Inspect wrapped sofa modules",
+  "group": "Visual Recognition",
+  "summary": "Find the sofa module with the correct back and arm, then move it into the missing section. Inspect a limited number of blanket-covered faces to distinguish its shape and handedness.",
+  "steps": 88,
+  "seconds": 83.2
+ },
+ {
+  "id": "brick_construction",
+  "title": "Brick Construction",
+  "group": "Spatial Reasoning",
+  "summary": "Match the reference model in color, shape, footprint, and height. Every piece must be supported and your hands must be empty. Identical pieces are interchangeable. L1 uses two pieces on two levels, L2 uses four, and L3 requires choosing five of six.",
+  "steps": 61,
+  "seconds": 55.5
+ },
+ {
+  "id": "chain_reaction_factory",
+  "title": "Chain Reaction Factory",
+  "group": "Physical Reasoning",
+  "summary": "Install and orient mechanisms to route balls and cords by type and ring the bells in order. L1 has one path and a few sockets, L2 adds a longer chain with mixed transmission types, and L3 adds two inputs, a shared latch, and event-order constraints.",
+  "steps": 39,
+  "seconds": 81.9
+ },
+ {
+  "id": "clearance_tower",
+  "title": "Clearance Tower",
+  "group": "Sequential Planning",
+  "summary": "Move a full tower between trays whose overhead clearances differ. A Tower-of-Hanoi relative in which height limits, not only size order, decide which moves are legal.",
+  "steps": 152,
+  "seconds": 121.1
+ },
+ {
+  "id": "cube_net_folding",
+  "title": "Cube Net Folding",
+  "group": "Spatial Reasoning",
+  "summary": "Walk around and turn four physical candidates. Select the one whose six faces and face orientations match the net after rotation. L1 uses a common net, L2 adds close distractors on the back and bottom, and L3 adds directional arrows.",
+  "steps": 75,
+  "seconds": 99.6
+ },
+ {
+  "id": "domino_chain",
+  "title": "Domino Chain",
+  "group": "Physical Reasoning",
+  "summary": "With one push, match the target lights and the order in which the dominoes fall. Keep all breaker dominoes upright and open the interlock gate at higher difficulty. L1 fixes a corner, L2 splits a route while avoiding black breaker dominoes, and L3 synchronizes two inputs.",
+  "steps": 53,
+  "seconds": 63.4
+ },
+ {
+  "id": "marble_run_construction",
+  "title": "Marble Run Construction",
+  "group": "Physical Reasoning",
+  "summary": "Fill the gaps in a track, aligning entrances and heights to send marbles into the specified cups. L1 has one downhill path. L2 adds joins, rocker branches, and pieces at different heights. L3 alternates two marbles with a rocker.",
+  "steps": 64,
+  "seconds": 102.8
+ },
+ {
+  "id": "maze_navigation",
+  "title": "Maze Navigation",
+  "group": "Sequential Planning",
+  "summary": "Walk to the exit through the required landmarks in order. Find the exit at L1, visit the sun first at L2, and visit the sun and then the moon at L3.",
+  "steps": 19,
+  "seconds": 39.4
+ },
+ {
+  "id": "multi_view_sculpture",
+  "title": "Multi-View Sculpture",
+  "group": "Spatial Reasoning",
+  "summary": "Use the specified inventory to build supported columns that match the target projections. L1 has two monochrome views, L2 has three monochrome views, and L3 has three color views.",
+  "steps": 74,
+  "seconds": 95.1
+ },
+ {
+  "id": "photo_station",
+  "title": "Photo Station",
+  "group": "Spatial Reasoning",
+  "summary": "Given a photograph, find the exact spot it was taken from. Near and far landmarks shift against each other, so occlusion and parallax pin down the camera position.",
+  "steps": 23,
+  "seconds": 22.6
+ },
+ {
+  "id": "pipe_network_puzzle",
+  "title": "Pipe Network Puzzle",
+  "group": "Physical Reasoning",
+  "summary": "Rotate and install pipes to supply the matching tanks while preventing leaks and mixing. L1 uses one source, L2 adds missing parts and valves, and L3 splits two supplies while keeping them separate.",
+  "steps": 66,
+  "seconds": 95.4
+ },
+ {
+  "id": "relay_planks",
+  "title": "Relay Planks",
+  "group": "Physical Reasoning",
+  "summary": "Cross a network of gaps with a few recoverable bridge boards. Keep the long board in reserve and leave a route back open.",
+  "steps": 22,
+  "seconds": 37.2
+ },
+ {
+  "id": "reverse_gallery",
+  "title": "Reverse Gallery",
+  "group": "Spatial Reasoning",
+  "summary": "Study an ordered series of first-person snapshots from a walk, then retrace the route in reverse back to its start.",
+  "steps": 15,
+  "seconds": 55.4
+ },
+ {
+  "id": "separate_exits",
+  "title": "Separate Exits",
+  "group": "Sequential Planning",
+  "summary": "Close the doors between a red wing and a blue wing while keeping each wing connected to its own exit.",
+  "steps": 21,
+  "seconds": 27.1
+ }
+]
