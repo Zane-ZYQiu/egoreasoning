@@ -11,9 +11,6 @@
   ];
   const FAMILY = Object.fromEntries(FAMILIES.map((f) => [f.id, f]));
 
-  // Order of the clips in media/hero_*.mp4 (3.2 s each), see build_hero.py.
-  const HERO_CLIPS = ["sliding_15", "gold_miner", "lights_out", "fire_ice", "tangram", "memory_pairs", "domino_chain", "klotski"];
-  const HERO_SEG = 3.2;
   const FEATURED = ["sokoban", "balance", "gold_miner", "fire_ice", "tangram", "lights_out", "domino_chain", "cut_rope"];
 
   // Pilot results. Protocol versions differ; see the page text.
@@ -74,63 +71,6 @@
       entries.forEach((e) => { if (e.isIntersecting) { fn(e.target); io.unobserve(e.target); } });
     }, opts);
     io.observe(node);
-  }
-
-  /* ---------- opening: draggable comparison of two synchronised videos ---------- */
-  function setupStage(byId) {
-    const stage = $("#stage"), ego = $("#heroEgo"), bev = $("#heroBev"), divider = $("#divider"), btn = $("#heroPlay");
-    ego.muted = bev.muted = true;
-    let pos = 50, userPaused = reduceMotion, onScreen = true;
-    const setPos = (p) => {
-      pos = Math.max(4, Math.min(96, p));
-      stage.style.setProperty("--x", pos + "%");
-      divider.setAttribute("aria-valuenow", String(Math.round(pos)));
-    };
-    const fromEvent = (e) => {
-      const r = stage.getBoundingClientRect();
-      setPos(((e.clientX - r.left) / r.width) * 100);
-    };
-    let dragging = false;
-    divider.addEventListener("pointerdown", (e) => { dragging = true; divider.setPointerCapture(e.pointerId); fromEvent(e); });
-    divider.addEventListener("pointermove", (e) => { if (dragging) fromEvent(e); });
-    divider.addEventListener("pointerup", () => { dragging = false; });
-    stage.addEventListener("click", (e) => { if (e.target === stage || e.target.classList.contains("layer")) fromEvent(e); });
-    divider.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowLeft") { setPos(pos - 4); e.preventDefault(); }
-      if (e.key === "ArrowRight") { setPos(pos + 4); e.preventDefault(); }
-    });
-
-    const play = () => { ego.play().catch(() => {}); bev.play().catch(() => {}); };
-    const pause = () => { ego.pause(); bev.pause(); };
-    const sync = () => {
-      if (Math.abs(bev.currentTime - ego.currentTime) > 0.08) bev.currentTime = ego.currentTime;
-      const i = Math.min(HERO_CLIPS.length - 1, Math.floor(ego.currentTime / HERO_SEG));
-      const t = byId && byId[HERO_CLIPS[i]];
-      if (t) $("#stageTask").textContent = t.title;
-    };
-    ego.addEventListener("timeupdate", sync);
-    ego.addEventListener("seeked", sync);
-    const refresh = () => {
-      btn.classList.toggle("paused", userPaused);
-      btn.setAttribute("aria-label", userPaused ? "Play video" : "Pause video");
-      if (!userPaused && onScreen) play(); else pause();
-    };
-    btn.addEventListener("click", (e) => { e.stopPropagation(); userPaused = !userPaused; refresh(); });
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver((es) => { onScreen = es[0].isIntersecting; refresh(); }, { threshold: 0.15 }).observe(stage);
-    }
-    // A gentle sweep on first view shows that the divider moves.
-    if (!reduceMotion) {
-      const t0 = performance.now();
-      const sweep = (t) => {
-        const k = (t - t0) / 1600;
-        if (dragging || k >= 1) { if (!dragging) setPos(50); return; }
-        setPos(50 + 16 * Math.sin(k * Math.PI * 2) * (1 - k));
-        requestAnimationFrame(sweep);
-      };
-      setTimeout(() => requestAnimationFrame(sweep), 900);
-    }
-    refresh();
   }
 
   /* ---------- hero board: all fifty tasks ---------- */
@@ -320,12 +260,10 @@
 
   fetch("tasks.json").then((r) => r.json()).then((tasks) => {
     const byId = Object.fromEntries(tasks.map((t) => [t.id, t]));
-    setupStage(byId);
     buildBoard(tasks);
     buildStrips(tasks);
     buildPlayer(byId);
   }).catch((err) => {
-    setupStage(null);
     $("#strips").textContent = "Could not load the task list.";
     console.error(err);
   });
