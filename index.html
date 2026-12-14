@@ -4,309 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>EgoReasoning</title>
-<meta name="description" content="EgoReasoning: a suite of 50 egocentric, interactive visual reasoning tasks. Classic puzzles rebuilt life-size; an agent must look, walk, act and reason from a first-person view.">
-<meta property="og:title" content="EgoReasoning: Egocentric Interactive Visual Reasoning">
-<meta property="og:description" content="50 life-size puzzles an AI agent solves from the inside: seeing only what is in front of it, walking, handling objects, and reasoning.">
+<meta name="description" content="EgoReasoning: fifty egocentric, interactive visual reasoning tasks. Classic puzzles rebuilt at room scale and solved from a first-person view.">
+<meta property="og:title" content="EgoReasoning">
+<meta property="og:description" content="Fifty egocentric, interactive visual reasoning tasks for embodied agents.">
 <meta property="og:image" content="img/og.jpg">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="top">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>EgoReasoning</a>
+<header class="masthead">
+  <div class="frame masthead-inner">
+    <a class="wordmark" href="#top"><img src="img/favicon.svg" width="22" height="22" alt="">EgoReasoning</a>
     <nav aria-label="Sections">
-      <a href="#idea">Idea</a>
-      <a href="#watch">Watch</a>
-      <a href="#loop">Interface</a>
       <a href="#tasks">Tasks</a>
+      <a href="#episode">How it works</a>
+      <a href="#watch">Episodes</a>
       <a href="#results">Results</a>
       <a href="#suite">Suite</a>
-      <a href="#collaborate" class="nav-cta">Collaborate</a>
     </nav>
+    <div class="mast-links"><a href="#contact">Contact</a></div>
   </div>
 </header>
 
-<main>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="eyebrow">Egocentric · Interactive · Visual reasoning</p>
-      <h1>Ego<span>Reasoning</span></h1>
-      <p class="lede">A suite of fifty life-size puzzles that an AI agent has to solve <em>from the inside</em>: it sees only what is in front of it, walks around, handles objects, and has to think about what it saw.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#watch">Watch an agent play</a>
-        <a class="btn" href="#tasks">Browse all 50 tasks</a>
-      </div>
-      <p class="hero-note">Work in progress · December 2026 · Videos are reference-solver runs rendered in Godot&nbsp;4 (Forward+).</p>
+<section class="opening" aria-label="The same moment seen by the agent and from above">
+  <div class="stage" id="stage">
+    <video id="heroBev" class="layer" muted playsinline loop preload="auto" poster="media/hero_bev.webp" src="media/hero_bev.mp4"></video>
+    <video id="heroEgo" class="layer layer-top" muted playsinline loop preload="auto" poster="media/hero_ego.webp" src="media/hero_ego.mp4"></video>
+    <div class="divider" id="divider" role="slider" tabindex="0" aria-label="Drag to compare the agent's view with the bird's-eye view" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+      <span class="knob"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></span>
     </div>
-    <div class="hero-mosaic" id="heroMosaic" aria-label="Bird's-eye views of nine tasks">
-      <!-- filled by app.js -->
-    </div>
-  </div>
-  <div class="wrap">
-    <dl class="stats">
-      <div><dt>Tasks</dt><dd data-count="50">50</dd></div>
-      <div><dt>Capability families</dt><dd data-count="5">5</dd></div>
-      <div><dt>Difficulty levels</dt><dd data-count="3">3</dd></div>
-      <div><dt>Frozen evaluation episodes</dt><dd data-count="300">300</dd></div>
-      <div><dt>Procedural training layouts</dt><dd data-count="10000">10,000</dd></div>
-    </dl>
+    <span class="stage-label left">Agent's view</span>
+    <span class="stage-label right">Bird's-eye view<span class="wide-only"> (not shown to the agent)</span></span>
+    <span class="stage-task" id="stageTask">Sliding Tile Puzzle</span>
+    <button class="playback" id="heroPlay" type="button" aria-label="Pause video">
+      <svg viewBox="0 0 18 18" aria-hidden="true"><path class="i-pause" d="M4 3h3.5v12H4zM10.5 3H14v12h-3.5z"/><path class="i-play" d="M4 2l12 7-12 7z"/></svg>
+    </button>
   </div>
 </section>
 
-<!-- IDEA -->
-<section class="section" id="idea">
-  <div class="wrap two-col">
-    <div class="col-text">
-      <p class="kicker">01 · The idea</p>
-      <h2>Classic puzzles, rebuilt at human scale</h2>
-      <p>Sokoban, Minesweeper, Klotski, Lights Out, a balance-scale weighing problem: most of us know the rules, and most vision-language models know them too. On a screen they are puzzles about symbols. EgoReasoning turns each into a <strong>room-sized 3D world</strong> where the board lies on the floor, the pieces are crates and tiles, and the solver is a small robot with a head-mounted camera.</p>
-      <p>The rules stay the same, but the agent now has to turn its head to find the pieces, remember what has gone out of view, walk to the right spot, and check that each push or pick did what it intended. The reasoning is no longer separate from seeing and acting; it runs <em>through</em> them.</p>
-      <ul class="pill-list">
-        <li><b>First-person pixels only.</b> No map, no object list, no coordinates.</li>
-        <li><b>Closed loop.</b> Every action changes the world; the next image shows the result.</li>
-        <li><b>Judged on the world state.</b> Success is checked by the engine, not by the agent's answer text.</li>
-      </ul>
-    </div>
-    <figure class="compare" aria-label="The same moment from the agent's view and from above">
-      <div class="compare-pane">
-        <video muted loop playsinline autoplay preload="metadata" poster="media/sliding_15/ego.webp" src="media/sliding_15/ego.mp4"></video>
-        <span class="tag">What the agent sees</span>
-      </div>
-      <div class="compare-pane">
-        <video muted loop playsinline autoplay preload="metadata" poster="media/sliding_15/bev.webp" src="media/sliding_15/bev.mp4"></video>
-        <span class="tag tag-alt">What we see</span>
-      </div>
-      <figcaption>Sliding Tile Puzzle, level 2. The agent stands <em>on</em> the board and pushes the numbered platforms one cell at a time. The bird's-eye view is for us; the agent never gets it.</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- WATCH -->
-<section class="section band-dark" id="watch">
-  <div class="wrap">
-    <p class="kicker">02 · Watch</p>
-    <h2>Full episodes, start to finish</h2>
-    <p class="section-lede">Each video shows the first-person view the agent receives (left), a bird's-eye view for the viewer (right), and the action being executed (bottom). These are runs of our reference solvers, which only use information they have actually seen.</p>
-    <div class="player">
-      <div class="player-tabs" role="tablist" id="playerTabs"></div>
-      <div class="player-stage">
-        <video id="playerVideo" controls playsinline preload="metadata"></video>
-      </div>
-      <div class="player-meta">
-        <div>
-          <h3 id="playerTitle"></h3>
-          <p id="playerSummary"></p>
+<main id="main">
+  <section class="hero">
+    <div class="frame hero-grid">
+      <div class="hero-copy">
+        <h1><span>EgoReasoning</span><span class="hero-subtitle">Egocentric Interactive Visual Reasoning Tasks for Embodied Agents</span></h1>
+        <p class="hero-text">Fifty classic puzzles, each rebuilt as a room-sized 3D scene. The agent receives only first-person camera frames and has to move through the room and handle objects to solve the task.</p>
+        <div class="hero-actions">
+          <a class="btn btn-solid" href="#watch">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M5 3l10 6-10 6z"/></svg>Watch episodes</a>
+          <span class="btn" aria-disabled="true">Paper <small>soon</small></span>
+          <span class="btn" aria-disabled="true">Code <small>soon</small></span>
+          <a class="btn" href="#contact">Contact</a>
         </div>
-        <div class="player-facts" id="playerFacts"></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- LOOP -->
-<section class="section" id="loop">
-  <div class="wrap">
-    <p class="kicker">03 · Interface</p>
-    <h2>One decision, end to end</h2>
-    <p class="section-lede">At every step the agent receives a first-person image, the task instructions, a short history and its own memory notes. It answers with a thought, updated memory, and up to ten parameterised actions. The engine executes them and returns textual feedback.</p>
-
-    <div class="loop-diagram" aria-hidden="true">
-      <div class="loop-node" style="--i:0"><span>Observe</span><small>512×384 first-person frame</small></div>
-      <div class="loop-arrow"></div>
-      <div class="loop-node" style="--i:1"><span>Reason</span><small>thought + memory</small></div>
-      <div class="loop-arrow"></div>
-      <div class="loop-node" style="--i:2"><span>Act</span><small>1–10 actions</small></div>
-      <div class="loop-arrow"></div>
-      <div class="loop-node" style="--i:3"><span>World responds</span><small>physics, rules, feedback</small></div>
-    </div>
-
-    <div class="anatomy">
-      <figure class="anatomy-shot">
-        <div class="shot">
-          <img src="img/balance_before.webp" alt="First-person view of a balance scale with balls on the pans; the agent holds a purple ball." width="728" height="546">
-          <span class="pin pin-ur" style="left:50%;top:47%"><i></i><b>Crosshair: hand actions target what it points at</b></span>
-          <span class="pin pin-ul" style="left:72%;top:73%"><i></i><b>Held ball, drawn at the lower right</b></span>
-        </div>
-        <figcaption>Before weighing. <b>Find the heavier ball</b>, level 2: six identical-looking balls, two uses of the scale.</figcaption>
+      <figure class="board" aria-label="All fifty tasks, grouped by capability. Select one to watch it.">
+        <div class="board-grid" id="board"></div>
+        <figcaption class="board-legend" id="boardLegend"></figcaption>
       </figure>
+    </div>
+    <dl class="frame outcomes">
+      <div>
+        <dt>Tasks</dt>
+        <dd><strong>50</strong><span>5 capabilities × 3 difficulty levels, procedurally generated</span></dd>
+      </div>
+      <div>
+        <dt>Best model in pilots</dt>
+        <dd><strong>68%</strong><span>GPT-6.2 Sol, falling to 56% on the hardest level</span></dd>
+      </div>
+      <div>
+        <dt>Other model families</dt>
+        <dd><strong>≤18%</strong><span>Claude, Kimi, MiniMax, DeepSeek and Qwen in pilot runs</span></dd>
+      </div>
+    </dl>
+  </section>
 
-      <div class="io">
-        <div class="io-block">
-          <div class="io-label">Agent output</div>
-<pre class="code" id="typeTarget">{
-  "thought": "I'll work with the balance scale.",
-  "memory": "… Compare blue + orange on the left pan with pink + purple on the right pan. The lower side keeps only its own balls; a level beam keeps the unweighed group.",
-  "actions": ["interact"]
-}</pre>
-        </div>
-        <div class="io-block io-feedback">
-          <div class="io-label">Engine feedback</div>
-          <p class="mono">pulled the red release lever: the beam swung and came to rest (1 weighing(s) left)</p>
-          <p class="io-note">The feedback says that something happened, never <em>which way</em>. To learn the outcome, the agent has to look.</p>
-        </div>
-        <div class="io-block">
-          <div class="io-label">Action space</div>
-          <div class="chips">
-            <code>move_forward(m)</code><code>move_back(m)</code><code>move_left(m)</code><code>move_right(m)</code>
-            <code>turn_left(°)</code><code>turn_right(°)</code><code>look_up(°)</code><code>look_down(°)</code>
-            <code>pick</code><code>place</code><code>interact</code><code>push</code><code>select</code><code>slot_k</code>
+  <section class="section" id="tasks" aria-labelledby="tasks-title">
+    <div class="frame section-heading section-heading--action">
+      <h2 id="tasks-title">Tasks</h2>
+      <button type="button" class="round-btn" id="stripPause" aria-pressed="false" aria-label="Pause the moving rows"><span></span></button>
+    </div>
+    <div class="frame"><p class="section-intro">The tasks use rules that most people and most language models already know, such as Sokoban, Minesweeper, Klotski and weighing on a balance scale, so the difficulty comes from perceiving and acting in 3D. The rows follow the five capability areas. Click a task to play its reference solution.</p></div>
+    <div class="strips" id="strips"></div>
+  </section>
+
+  <section class="section frame" id="episode" aria-labelledby="episode-title">
+    <div class="section-heading"><h2 id="episode-title">How an episode runs</h2></div>
+    <div class="method">
+      <ol class="steps">
+        <li><span class="step-n">1</span><div><h3>Observe</h3><p>A 512×384 first-person frame, the task text, a short history and the agent's own notes. No map, no object list.</p></div></li>
+        <li><span class="step-n">2</span><div><h3>Act</h3><p>A thought, updated notes, and up to ten parameterised actions such as <code>move_forward(1.5)</code>, <code>turn_left(30)</code>, <code>pick</code> or <code>interact</code>.</p></div></li>
+        <li><span class="step-n">3</span><div><h3>Check</h3><p>The engine applies physics and rules, then replies in text. Feedback reports whether an action took effect but usually not its outcome, so the agent has to look again to find out.</p></div></li>
+      </ol>
+      <figure class="trace">
+        <div class="trace-shots">
+          <div class="shot">
+            <img src="img/balance_before.webp" width="728" height="546" alt="First-person view of a balance scale; the agent holds a purple ball at the lower right.">
+            <span class="pin pin-ur" style="left:50%;top:47%"><i></i><b>crosshair</b></span>
+            <span class="pin pin-ul" style="left:72%;top:73%"><i></i><b>held ball</b></span>
+            <span class="shot-cap">before</span>
+          </div>
+          <div class="shot">
+            <img src="img/balance_after.webp" width="728" height="546" alt="First-person view after weighing: the beam tilts toward the left pan." loading="lazy">
+            <span class="pin pin-dr" style="left:11%;top:45%"><i></i><b>beam tilts left</b></span>
+            <span class="shot-cap">after</span>
           </div>
         </div>
+        <div class="trace-io">
+          <div class="io-row">
+            <span class="io-k">agent</span>
+            <pre class="io-v" id="typeTarget">{"thought": "I'll work with the balance scale.",
+ "memory": "… blue + orange on the left pan vs pink + purple on the right. The lower side keeps its own balls; a level beam keeps the unweighed pair.",
+ "actions": ["interact"]}</pre>
+          </div>
+          <div class="io-row">
+            <span class="io-k">engine</span>
+            <p class="io-v">pulled the red release lever: the beam swung and came to rest (1 weighing(s) left)</p>
+          </div>
+        </div>
+        <figcaption>Find the heavier ball, level 2: six balls, two weighings. The output is a shortened training annotation for this task.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section band" id="watch" aria-labelledby="watch-title">
+    <div class="frame">
+      <div class="section-heading"><h2 id="watch-title">Example episodes</h2></div>
+      <p class="section-intro">Unedited reference-solver runs at difficulty level 2. The left panel is the agent's camera, the right panel is a bird's-eye view added for the reader, and the caption at the bottom shows the action being executed.</p>
+      <div class="player">
+        <div class="player-tabs" role="tablist" id="playerTabs"></div>
+        <div class="player-stage"><video id="playerVideo" controls playsinline preload="metadata"></video></div>
+        <div class="player-meta">
+          <div><h3 id="playerTitle"></h3><p id="playerSummary"></p></div>
+          <dl id="playerFacts"></dl>
+        </div>
       </div>
-
-      <figure class="anatomy-shot">
-        <div class="shot">
-          <img src="img/balance_after.webp" alt="First-person view after weighing: the beam tilts toward the left pan." width="728" height="546" loading="lazy">
-          <span class="pin pin-dr" style="left:11%;top:45%"><i></i><b>The beam tilts: this pan is heavier</b></span>
-        </div>
-        <figcaption>A later weighing. Reading the tilt from pixels is the evidence the agent needs.</figcaption>
-      </figure>
     </div>
-    <p class="fineprint">The output shown is an annotation from our training data (a different layout of the same task), shortened for display. Images are from the evaluation layout in the video above.</p>
-  </div>
-</section>
+  </section>
 
-<!-- TASKS -->
-<section class="section band-paper" id="tasks">
-  <div class="wrap">
-    <p class="kicker">04 · Tasks</p>
-    <h2>Fifty tasks, five capability families</h2>
-    <p class="section-lede">Each task is assigned to the capability it mainly tests. Every task comes in three difficulty levels and is procedurally generated with a verified reference solution. Hover a card to switch from the bird's-eye view to what the agent sees; click to watch the full episode.</p>
-    <div class="filters" role="toolbar" aria-label="Filter by capability" id="filters"></div>
-    <div class="family-note" id="familyNote"></div>
-    <div class="task-grid" id="taskGrid"></div>
-  </div>
-</section>
+  <section class="section" id="results" aria-labelledby="results-title">
+    <div class="frame">
+      <div class="section-heading"><h2 id="results-title">Preliminary results</h2></div>
+      <p class="section-intro">These numbers come from pilot runs on earlier versions of the interaction protocol, and task coverage differs between runs, so rows in different blocks should not be compared directly. A unified evaluation on the current release is in progress.</p>
+      <div class="table-wrap">
+        <table class="score-table" id="resultsTable">
+          <thead><tr><th scope="col">Model</th><th scope="col" class="num">Episodes</th><th scope="col" class="num">Solved</th><th scope="col" class="num">Success</th><th scope="col" class="bar-col"><span class="sr-only">Success bar</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="note">Success means the task's goal state was reached within its step budget. The reference solver completes all 300 frozen episodes.</p>
 
-<!-- RESULTS -->
-<section class="section" id="results">
-  <div class="wrap">
-    <p class="kicker">05 · Early results</p>
-    <h2>What happens when models play</h2>
-    <p class="section-lede">The numbers below come from pilot runs on earlier versions of the interaction protocol, with uneven task coverage. They are <strong>not directly comparable</strong> and will be replaced by a unified evaluation of all models on the current release. We show them because the pattern is already clear.</p>
-
-    <div class="results-grid">
-      <figure class="chart-card">
-        <figcaption><b>Success rate in pilot runs</b><span>Episodes solved / episodes run. Bars are grouped by the protocol version they ran on.</span></figcaption>
-        <div id="barChart" class="bar-chart"></div>
-      </figure>
-      <figure class="chart-card">
-        <figcaption><b>Harder levels, lower success</b><span>Same protocol, about 150 episodes per level for each model.</span></figcaption>
-        <div id="levelChart" class="level-chart"></div>
-        <div class="legend" id="levelLegend"></div>
-        <p class="takeaway">The strongest model in our pilots drops from 84% on level 1 to 56% on level 3. Most other models solved fewer than one episode in five, and many of their failures came from acting in the body, not from the puzzle itself.</p>
-      </figure>
+      <div class="results-row">
+        <figure class="panel">
+          <figcaption><h3>Difficulty</h3><span>Success by level, same protocol, about 150 episodes per level</span></figcaption>
+          <div id="levelChart" class="level-chart"></div>
+        </figure>
+        <figure class="panel">
+          <figcaption><h3>Typical failures</h3><span>From reading pilot trajectories</span></figcaption>
+          <ul class="observations">
+            <li>One model spent about fifty decisions walking toward a "blue bucket on the floor", which was the plate it was carrying.</li>
+            <li>On the balance task, models planned correct weighings and then ran out of steps trying to pick up a ball at their feet.</li>
+            <li>In Fire and Ice, a model kept searching for a door for 26 actions after it had already reached its exit.</li>
+            <li>A model pressed a FINAL CHECK plate from behind without walking round to read it, which ended the episode.</li>
+          </ul>
+        </figure>
+      </div>
     </div>
+  </section>
 
-    <h3 class="sub">Things we noticed while watching</h3>
-    <div class="vignettes">
+  <section class="section frame" id="suite" aria-labelledby="suite-title">
+    <div class="section-heading"><h2 id="suite-title">What the suite includes</h2></div>
+    <div class="uses">
       <article>
-        <span class="v-num">1</span>
-        <h4>Chasing the object in its own hand</h4>
-        <p>Held items are drawn at the lower right of the view. One model spent about fifty decisions walking toward a "blue bucket on the floor" that was the plate it was carrying.</p>
+                <h3>Evaluation set</h3>
+        <p>300 frozen episodes (50 tasks × 3 levels × 2 seeds), each with a step budget. Success is checked on the final world state, and task milestones give partial credit.</p>
       </article>
       <article>
-        <span class="v-num">2</span>
-        <h4>Right idea, wrong hands</h4>
-        <p>On the balance task several models planned correct weighings in text, then ran out of steps failing to pick up a ball at their feet. Grounding a plan in a body is a skill of its own.</p>
+                <h3>Training data</h3>
+        <p>10,000 generated layouts with reference trajectories. The solvers act only on what they have already seen, so each step's reasoning refers to something visible. Held-out tasks measure transfer.</p>
       </article>
       <article>
-        <span class="v-num">3</span>
-        <h4>Not noticing success</h4>
-        <p>In Fire and Ice a model had already reached its exit, then spent 26 more actions looking for a door. Knowing when a goal is met means reading the scene.</p>
-      </article>
-      <article>
-        <span class="v-num">4</span>
-        <h4>Pressing before reading</h4>
-        <p>In Multi-View Sculpture a model walked up to the back of the FINAL CHECK plate, pressed it without reading the front, and ended the episode early. Acting is cheap; checking is a decision.</p>
+                <h3>Deterministic replay</h3>
+        <p>All 10,300 episodes replay exactly. Any episode can be restored to an intermediate state and continued with a different action, which supports counterfactual analysis.</p>
       </article>
     </div>
-    <p class="fineprint">We revised interaction and feedback after these runs so that failures reflect reasoning rather than aiming or misleading messages (v3.5). Reference solvers solve 300/300 evaluation episodes; a random agent solves 1/149.</p>
-  </div>
-</section>
+  </section>
 
-<!-- SUITE -->
-<section class="section band-teal" id="suite">
-  <div class="wrap">
-    <p class="kicker">06 · More than a test set</p>
-    <h2>A suite for evaluating, training and studying agents</h2>
-    <div class="suite-grid">
-      <article>
-        <div class="suite-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><rect x="7" y="9" width="34" height="30" rx="4"/><path d="M15 31l6-8 5 5 7-10"/></svg>
-        </div>
-        <h3>Evaluate</h3>
-        <p>300 frozen episodes (50 tasks × 3 levels × 2 seeds) with step budgets, success checked on the world state, and graded partial credit from task-specific milestones.</p>
-      </article>
-      <article>
-        <div class="suite-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><path d="M10 36V14l14-6 14 6v22"/><path d="M17 36V22h14v14"/><path d="M24 22v14"/></svg>
-        </div>
-        <h3>Train</h3>
-        <p>10,000 procedurally generated layouts with reference solvers that only act on what they have seen. Their trajectories carry visually grounded reasoning annotations, and held-out tasks test generalization.</p>
-      </article>
-      <article>
-        <div class="suite-icon" aria-hidden="true">
-          <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="14"/><path d="M24 14v10l7 5"/><path d="M8 8l6 6M40 8l-6 6"/></svg>
-        </div>
-        <h3>Study</h3>
-        <p>A deterministic engine replays any episode exactly, action by action. That makes counterfactuals cheap: rewind to any state, change one action, and see what would have happened.</p>
-      </article>
+  <section class="section band" id="contact" aria-labelledby="contact-title">
+    <div class="frame contact-inner">
+      <div>
+        <h2 id="contact-title">Collaboration</h2>
+        <p class="section-intro">We are interested in collaborating on world models for planning, learning from interaction, grounded visual reasoning, and comparison with human players.</p>
+      </div>
+      <div class="contact-card">
+        <!-- CONTACT: replace with names, affiliation and email -->
+        <span>Contact</span>
+        <strong>[to be added]</strong>
+      </div>
     </div>
-    <div class="facts-row">
-      <div><b>10,300 / 10,300</b><span>reference trajectories replay exactly across engine versions</span></div>
-      <div><b>3–10</b><span>milestones per task for partial credit</span></div>
-      <div><b>Godot 4</b><span>engine, Forward+ rendering, open action interface</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- COLLABORATE -->
-<section class="section" id="collaborate">
-  <div class="wrap collab">
-    <div>
-      <p class="kicker">07 · Collaborate</p>
-      <h2>Where we would love to work together</h2>
-      <p class="section-lede">EgoReasoning is under active development. We are looking for collaborators who want to use it, extend it, or think with us about what it reveals.</p>
-    </div>
-    <div class="collab-grid">
-      <article><h4>World models for planning</h4><p>Let an agent imagine the result of a push or a pour before committing to it, and measure how much imagination helps.</p></article>
-      <article><h4>Learning from interaction</h4><p>Exact replay and oracle solvers give dense, state-dependent supervision: relabel an agent's own mistakes, or use the solver's cost-to-go as a reward.</p></article>
-      <article><h4>Grounded visual reasoning</h4><p>Training data whose reasoning points at what is visible: positions on screen, distances, a mental map, a prediction checked against the next frame.</p></article>
-      <article><h4>Comparing with people</h4><p>The same worlds can be played by humans, which allows direct comparisons of strategy, exploration and errors.</p></article>
-    </div>
-  </div>
-  <div class="wrap contact">
-    <p>Interested? <span class="contact-slot">Get in touch: <!-- CONTACT: add name / email / affiliation here --><b>[contact to be added]</b></span></p>
-  </div>
-</section>
-
+  </section>
 </main>
 
 <footer class="footer">
-  <div class="wrap footer-inner">
-    <span>EgoReasoning · work in progress, December 2026</span>
-    <span>All videos and images are rendered from the task suite. Model names refer to the API versions available at the time of the pilot runs.</span>
+  <div class="frame footer-inner">
+    <a class="wordmark" href="#top"><img src="img/favicon.svg" width="20" height="20" alt="">EgoReasoning</a>
+    <span>Work in progress, December 2026. Rendered with Godot 4 (Forward+).</span>
+    <a href="#top">Back to top</a>
   </div>
 </footer>
 
 <dialog id="modal" aria-labelledby="modalTitle">
-  <div class="modal-inner">
-    <button class="modal-close" id="modalClose" aria-label="Close">×</button>
-    <video id="modalVideo" controls playsinline preload="none"></video>
-    <div class="modal-meta">
-      <span class="modal-family" id="modalFamily"></span>
-      <h3 id="modalTitle"></h3>
-      <p id="modalSummary"></p>
-    </div>
+  <button class="modal-close" id="modalClose" aria-label="Close">×</button>
+  <video id="modalVideo" controls playsinline preload="none"></video>
+  <div class="modal-meta">
+    <span id="modalFamily"></span>
+    <h3 id="modalTitle"></h3>
+    <p id="modalSummary"></p>
   </div>
 </dialog>
 
